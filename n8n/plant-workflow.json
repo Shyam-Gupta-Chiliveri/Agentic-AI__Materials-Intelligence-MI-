@@ -1,0 +1,1190 @@
+[
+  {
+    "name": "Plant workflow · materials, quality, security",
+    "description": "How the plant was built. The question workflow sits below the fan.",
+    "nodes": [
+      {
+        "parameters": {
+          "formTitle": "Question workflow",
+          "formDescription": "This is the lower workflow. It answers one question. The fan above is how the project was built, and it does not start from a question.",
+          "formFields": {
+            "values": [
+              {
+                "fieldLabel": "Your question",
+                "fieldType": "textarea",
+                "defaultValue": "This hardened steel axle has Mean HV10 = 520. Is it a brittle fracture risk, and which ISO hardness standard applies?",
+                "requiredField": true
+              }
+            ]
+          },
+          "responseMode": "lastNode",
+          "options": {
+            "appendAttribution": false,
+            "buttonLabel": "Run the workflow"
+          }
+        },
+        "id": "9c964bef-6649-4efe-8a85-0517bc871817",
+        "name": "Question",
+        "type": "n8n-nodes-base.formTrigger",
+        "typeVersion": 2.2,
+        "position": [
+          0,
+          1424
+        ],
+        "webhookId": "plant-workflow"
+      },
+      {
+        "parameters": {
+          "jsCode": "\nconst raw = $json[\"Your question\"] || $json.question || \"\";\nconst question = String(raw).trim();\nconst q = question.toLowerCase();\nconst hvMatch = question.match(/(?:hv10|hv)\\s*[:=]?\\s*(\\d{2,4}(?:\\.\\d+)?)|(\\d{3,4}(?:\\.\\d+)?)\\s*(?:hv10|hv)\\b|hardness\\s*[:=]\\s*(\\d{2,4}(?:\\.\\d+)?)/i);\nconst hv = hvMatch ? Number(hvMatch[1] || hvMatch[2] || hvMatch[3]) : null;\nconst axle = /axle|4cr13|fracture|brittle|ductile|hv|hardness|crack|fail/.test(q);\nconst plan = {\n  question, hv,\n  standards: /iso|din|standard|etch|nital|metallograph|textbook|vickers|brinell|rockwell|grain|6506|6507|6508|643/.test(q) || axle,\n  casedesk: /axle|4cr13|fracture|brittle|ductile|hv|hardness|sem|microscope|motor|shaft|crack|fail/.test(q),\n  axle,\n  quality: /sap|btp|supplier|inspection|release|notification|cpk|quality|s\\/4|usage decision|\\blot\\b/.test(q) || axle,\n  cortex: /cortex|snowflake|route|v14|v6|temper|heat treatment|series|8d|wi-ht/.test(q) || axle,\n  security: /security|j1939|can bus|\\bcwe\\b|\\bsae\\b|embedded|prompt injection|\\bsast\\b|toolchain/.test(q)\n};\nreturn [{ json: plan }];\n"
+        },
+        "id": "16f57f24-65e5-47c5-8276-849ef947afa0",
+        "name": "Router",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          224,
+          1424
+        ]
+      },
+      {
+        "parameters": {
+          "jsCode": "\nconst plan = $(\"Router\").first().json;\nreturn [{ json: { ...plan, desk: \"platform\", ran: true, title: \"Materials platform\", text: \"The Grafana board watches the case desk, the microscope, and the standards desk. It does not answer the question. The flow now moves to the standards desk.\", extra: \"https://grafana.138.2.179.154.sslip.io/d/mi-platform/materials-intelligence-platform\" } }];\n"
+        },
+        "id": "2b1f735e-6e38-426f-beab-a7e594007b17",
+        "name": "Materials platform",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          448,
+          1424
+        ]
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://rag.138.2.179.154.sslip.io/ask",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ question: $('Router').first().json.question }) }}",
+          "options": {
+            "timeout": 90000
+          }
+        },
+        "id": "6a95ee40-950f-46de-8a69-acb4d4bd3c9e",
+        "name": "Standards call",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          672,
+          1424
+        ],
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "jsCode": "\nconst plan = $(\"Router\").first().json;\nconst raw = $json || {};\nif (!plan.standards) return [{ json: { ...plan, desk: \"standards\", ran: false, title: \"Standards desk\", text: \"Closed. The flow passes this node and moves on.\" } }];\nlet answer = raw.answer || raw.message || \"\";\nif (!answer && raw.error) {\n  const err = raw.error;\n  answer = typeof err === \"string\" ? err : (err.message || \"The standards desk did not answer.\");\n}\nif (!answer) answer = \"The standards desk did not return a page.\";\nconst books = raw.pdfs;\nreturn [{ json: { ...plan, desk: \"standards\", ran: true, title: \"Standards desk\", text: String(answer).slice(0, 1800), extra: books ? \"All \" + books + \" textbooks were read.\" : \"\" } }];\n"
+        },
+        "id": "e2782835-242a-4516-919e-7fc4bfa8bc1b",
+        "name": "Standards desk",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          896,
+          1424
+        ]
+      },
+      {
+        "parameters": {
+          "jsCode": "\nconst plan = $(\"Router\").first().json;\nif (!plan.casedesk) return [{ json: { ...plan, desk: \"casedesk\", ran: false, title: \"Case desk\", text: \"Closed. The flow passes this node and moves on.\" } }];\nreturn [{ json: { ...plan, desk: \"casedesk\", ran: true, title: \"Case desk\", text: \"Motor shaft loads the 4Cr13 axle. HV10 is the Vickers test under ISO 6507. Higher hardness leans brittle, so a harder axle is less ductile. The microscope and the motor session stay on the live case desk.\", extra: \"https://138.2.179.154.sslip.io\" } }];\n"
+        },
+        "id": "5ee40ca6-32aa-42d5-a309-07cbae9498bc",
+        "name": "Case desk",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1120,
+          1424
+        ]
+      },
+      {
+        "parameters": {
+          "jsCode": "\nconst plan = $(\"Router\").first().json;\nif (!plan.axle) return [{ json: { ...plan, desk: \"axle\", ran: false, title: \"Axle desk\", text: \"Closed. The flow passes this node and moves on.\" } }];\nif (plan.hv === null) return [{ json: { ...plan, desk: \"axle\", ran: true, title: \"Axle desk\", text: \"No HV10 was given, so the hardness reading stayed idle.\" } }];\nconst mean = 639.2640973010601, scale = 30.649748669752107, coef = -5.278270897833233, intercept = 27.44733719995966;\nlet ductile = intercept + coef * ((Number(plan.hv) - mean) / scale);\nductile = Math.max(0, Math.min(100, ductile));\nconst brittle = 100 - ductile;\nconst label = brittle >= ductile ? \"Brittle-dominant\" : \"Ductile-dominant\";\nconst d = Math.round(ductile * 10) / 10, b = Math.round(brittle * 10) / 10;\nreturn [{ json: { ...plan, desk: \"axle\", ran: true, title: \"Axle desk\", text: label + \" at HV10 \" + plan.hv + \". Ductile \" + d + \"%. Brittle \" + b + \"%. Brittleness is 100 minus ductility.\", extra: \"https://axle.138.2.179.154.sslip.io\" } }];\n"
+        },
+        "id": "b35f020b-9f4b-49af-acad-f4e12a6d0bac",
+        "name": "Axle desk",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1344,
+          1424
+        ]
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://quality.138.2.179.154.sslip.io/odata/v4/quality/ask",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ question: $('Router').first().json.question }) }}",
+          "options": {
+            "timeout": 90000
+          }
+        },
+        "id": "709b7979-f3cf-443b-a1a9-165bc2f85b43",
+        "name": "Quality call",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1568,
+          1424
+        ],
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "jsCode": "\nconst plan = $(\"Router\").first().json;\nconst raw = $json || {};\nif (!plan.quality) return [{ json: { ...plan, desk: \"quality\", ran: false, title: \"SAP quality copilot\", text: \"Closed. The flow passes this node and moves on.\" } }];\nlet answer = raw.answer || raw.message || \"\";\nif (!answer && raw.error) {\n  const err = raw.error;\n  answer = typeof err === \"string\" ? err : (err.message || \"The SAP quality copilot did not answer.\");\n}\nif (!answer) answer = \"The SAP quality copilot did not answer.\";\nreturn [{ json: { ...plan, desk: \"quality\", ran: true, title: \"SAP quality copilot\", text: String(answer).slice(0, 1800), extra: \"\" } }];\n"
+        },
+        "id": "ed09cada-dba6-4607-8d0d-866d06c9b00b",
+        "name": "SAP quality",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1792,
+          1424
+        ]
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://cortex.138.2.179.154.sslip.io/ask",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ question: $('Router').first().json.question }) }}",
+          "options": {
+            "timeout": 90000
+          }
+        },
+        "id": "fb49495d-ea95-49a5-bc4c-548eb1028957",
+        "name": "Cortex call",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          2016,
+          1424
+        ],
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "jsCode": "\nconst plan = $(\"Router\").first().json;\nconst raw = $json || {};\nif (!plan.cortex) return [{ json: { ...plan, desk: \"cortex\", ran: false, title: \"Snowflake Cortex\", text: \"Closed. The flow passes this node and moves on.\" } }];\nlet answer = raw.answer || raw.message || \"\";\nif (!answer && raw.error) {\n  const err = raw.error;\n  answer = typeof err === \"string\" ? err : (err.message || \"The Cortex copilot did not answer.\");\n}\nif (!answer) answer = \"The Cortex copilot did not answer.\";\nreturn [{ json: { ...plan, desk: \"cortex\", ran: true, title: \"Snowflake Cortex\", text: String(answer).slice(0, 1800), extra: \"\" } }];\n"
+        },
+        "id": "f6032ea3-2e29-4523-9d48-2f26c81ae96b",
+        "name": "Snowflake Cortex",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          2240,
+          1424
+        ]
+      },
+      {
+        "parameters": {
+          "jsCode": "\nconst plan = $(\"Router\").first().json;\nif (!plan.security) return [{ json: { ...plan, desk: \"security\", ran: false, title: \"Security toolchain\", text: \"Closed. This question is not about CAN, J1939, or CWE. The flow still passes this node, then goes to the team note.\" } }];\nreturn [{ json: { ...plan, desk: \"security\", ran: true, title: \"Security toolchain\", text: \"Same shape as the case desk: a router, specialists, then a critic, on the J1939 CAN stack. The scan stays on its own board.\", extra: \"https://shyam-gupta-chiliveri.github.io/Agentic-AI-Security-Toolchain/\" } }];\n"
+        },
+        "id": "d5983496-a056-4b43-ab70-952f7a84c5ac",
+        "name": "Security toolchain",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          2464,
+          1424
+        ]
+      },
+      {
+        "parameters": {
+          "jsCode": "\nconst names = [\"Materials platform\", \"Standards desk\", \"Case desk\", \"Axle desk\", \"SAP quality\", \"Snowflake Cortex\", \"Security toolchain\"];\nconst esc = (value) => String(value ?? \"\").replace(/[&<>]/g, (ch) => ({ \"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\" }[ch]));\nconst items = names.map((name) => $(name).first().json);\nconst opened = items.filter((item) => item.ran).map((item) => item.title);\nconst closed = items.filter((item) => !item.ran).map((item) => item.title);\nconst blocks = items.map((item) => \"<section style=\\\"background:#17202b;border:1px solid #2a3848;padding:14px 16px;margin-top:12px\\\"><h2 style=\\\"font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#93a2b3\\\">\" + esc(item.title) + (item.ran ? \"\" : \" · closed\") + \"</h2><p>\" + esc(item.text) + \"</p></section>\").join(\"\");\nconst html = \"<style>body{margin:0;background:#0e141c;color:#e7eef6;font-family:Helvetica,Arial,sans-serif}main{width:min(820px,calc(100% - 32px));margin:0 auto;padding:32px 0 64px}h1{font-size:32px}p{line-height:1.5}</style><main><p style=\\\"letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#93a2b3\\\">The flow passed through every node, in order</p><h1>Plant workflow</h1><p>Opened: \" + esc(opened.join(\", \")) + \".</p><p>Closed, but still passed through: \" + esc(closed.join(\", \") || \"none\") + \".</p>\" + blocks + \"</main>\";\nreturn [{ json: { html } }];\n"
+        },
+        "id": "f30cf38e-6420-4810-a1b0-ce74e7d3dc65",
+        "name": "Team note",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          2688,
+          1424
+        ]
+      },
+      {
+        "parameters": {
+          "operation": "completion",
+          "respondWith": "showText",
+          "responseText": "={{ $json.html }}"
+        },
+        "id": "59cfa358-caef-4d94-b0f6-c6c754b9aaba",
+        "name": "Reply",
+        "type": "n8n-nodes-base.form",
+        "typeVersion": 2.3,
+        "position": [
+          2912,
+          1424
+        ],
+        "webhookId": "df947d9c-886f-489e-91b8-eee98c7876d6"
+      },
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.manualTrigger",
+        "typeVersion": 1,
+        "position": [
+          0,
+          624
+        ],
+        "id": "d8bc6def-7ff9-4c46-a771-ad1d39264409",
+        "name": "Build",
+        "notes": "Start of the build. This is not a question."
+      },
+      {
+        "parameters": {
+          "jsCode": "return [{ json: {\n  built: \"Build order\",\n  note: \"The plant was built in this order: axle tests, the microscope, the textbooks, the case team, the SAP quality copilot, the Cortex routes, and the security desk. Prometheus then watches the case desk, the microscope, and the standards desk. The Grafana board is last.\"\n} }];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          224,
+          624
+        ],
+        "id": "cddb03fa-78a3-41eb-abc6-8b424a846451",
+        "name": "Build order"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "built",
+                "name": "built",
+                "value": "Axle tests",
+                "type": "string"
+              },
+              {
+                "id": "note",
+                "name": "note",
+                "value": "385,000 HV10 and bending tests on 4Cr13 axle steel. The hardness reading starts from this table.",
+                "type": "string"
+              }
+            ]
+          },
+          "includeOtherFields": true,
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          448,
+          48
+        ],
+        "id": "58f60678-6a5a-461e-9161-4f44571dc9e3",
+        "name": "Axle tests",
+        "notes": "385,000 HV10 and bending tests on 4Cr13 axle steel. The hardness reading starts from this table."
+      },
+      {
+        "parameters": {
+          "jsCode": "const item = $input.first().json || {};\nreturn [{ json: {\n  built: \"EDA\",\n  note: \"First study of that table: chemistry, heat treatment, mean HV10, and the ductile and brittle shares.\",\n  from: item.built || \"Build\"\n} }];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          672,
+          48
+        ],
+        "id": "dcc25836-5748-4cc1-ac5b-9063cb49a2f5",
+        "name": "EDA",
+        "notes": "First study of that table: chemistry, heat treatment, mean HV10, and the ductile and brittle shares."
+      },
+      {
+        "parameters": {
+          "jsCode": "const item = $input.first().json || {};\nreturn [{ json: {\n  built: \"HV10 model\",\n  note: \"The public desk uses mean HV10 only. Ductile percent is a straight line of hardness. Brittle percent is 100 minus ductile. The notebook model also needs bending force.\",\n  from: item.built || \"Build\"\n} }];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          896,
+          48
+        ],
+        "id": "be6af2a3-a362-435a-a359-7ae1d8f81fe8",
+        "name": "HV10 model",
+        "notes": "The public desk uses mean HV10 only. Ductile percent is a straight line of hardness. Brittle percent is 100 minus ductile. The notebook model also needs bending force."
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "built",
+                "name": "built",
+                "value": "SEM images",
+                "type": "string"
+              },
+              {
+                "id": "note",
+                "name": "note",
+                "value": "Fracture photos. A ductile surface shows dimples. A brittle surface shows cleavage.",
+                "type": "string"
+              }
+            ]
+          },
+          "includeOtherFields": true,
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          448,
+          240
+        ],
+        "id": "7ade3ac7-7b09-49cd-b29e-baa4352da3d5",
+        "name": "SEM images",
+        "disabled": true,
+        "notes": "Fracture photos. A ductile surface shows dimples. A brittle surface shows cleavage."
+      },
+      {
+        "parameters": {
+          "jsCode": "const item = $input.first().json || {};\nreturn [{ json: {\n  built: \"U-Net\",\n  note: \"The network labels a fracture photo as dimple or cleavage.\",\n  from: item.built || \"Build\"\n} }];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          672,
+          240
+        ],
+        "id": "9f542899-3061-46c8-8d4c-bf56521c4eec",
+        "name": "U-Net",
+        "notes": "The network labels a fracture photo as dimple or cleavage."
+      },
+      {
+        "parameters": {
+          "url": "https://sem.138.2.179.154.sslip.io",
+          "options": {
+            "timeout": 20000
+          }
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          896,
+          240
+        ],
+        "id": "c6dbe8f3-1432-4fb5-9e07-909d6fb3072e",
+        "name": "Microscope",
+        "onError": "continueRegularOutput",
+        "notes": "The live microscope site. The plant board watches this site."
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "built",
+                "name": "built",
+                "value": "Textbooks",
+                "type": "string"
+              },
+              {
+                "id": "note",
+                "name": "note",
+                "value": "48 PDF textbooks: ISO and DIN methods, metallography, and lab procedures.",
+                "type": "string"
+              }
+            ]
+          },
+          "includeOtherFields": true,
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          448,
+          432
+        ],
+        "id": "06f07382-5e14-4892-93fb-ec0abedcf4ff",
+        "name": "Textbooks",
+        "notes": "48 PDF textbooks: ISO and DIN methods, metallography, and lab procedures."
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "built",
+                "name": "built",
+                "value": "Passages",
+                "type": "string"
+              },
+              {
+                "id": "note",
+                "name": "note",
+                "value": "Those books are cut into 3,713 passages. A question keeps a 22,000-character excerpt.",
+                "type": "string"
+              }
+            ]
+          },
+          "includeOtherFields": true,
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          672,
+          432
+        ],
+        "id": "ba3d9bc9-8e57-46a7-859b-ecfead08da95",
+        "name": "Passages",
+        "notes": "Those books are cut into 3,713 passages. A question keeps a 22,000-character excerpt."
+      },
+      {
+        "parameters": {
+          "url": "https://rag.138.2.179.154.sslip.io",
+          "options": {
+            "timeout": 20000
+          }
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          896,
+          432
+        ],
+        "id": "07869b02-8d51-443b-9c33-5ac88decff60",
+        "name": "Standards library",
+        "onError": "continueRegularOutput",
+        "notes": "The live standards desk searches those passages. ISO 6507 is Vickers HV10. ISO 6506 is Brinell. ISO 6508 is Rockwell."
+      },
+      {
+        "parameters": {
+          "jsCode": "const item = $input.first().json || {};\nreturn [{ json: {\n  built: \"Knowledge graph\",\n  note: \"The graph ties the motor shaft, the 4Cr13 axle, HV10, ISO 6507, ductile fracture, brittle fracture, and temper.\",\n  from: item.built || \"Build\"\n} }];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          672,
+          624
+        ],
+        "id": "9242fc71-5ebd-4351-a4d1-7d091db82f3b",
+        "name": "Knowledge graph",
+        "notes": "The graph ties the motor shaft, the 4Cr13 axle, HV10, ISO 6507, ductile fracture, brittle fracture, and temper."
+      },
+      {
+        "parameters": {
+          "url": "https://138.2.179.154.sslip.io",
+          "options": {
+            "timeout": 20000
+          }
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          896,
+          624
+        ],
+        "id": "d5be67f2-7145-427e-9b1f-0639c636dd76",
+        "name": "Case team",
+        "onError": "continueRegularOutput",
+        "notes": "The live case desk: standards, the graph, the hardness reading, the microscope, and the motor twin, then a critic. A synthesizer writes the answer."
+      },
+      {
+        "parameters": {
+          "jsCode": "const item = $input.first().json || {};\nreturn [{ json: {\n  built: \"Critic\",\n  note: \"The critic runs last. It looks for a conflict between the hardness reading and the microscope, and it flags ISO 6508 used for a Vickers reading.\",\n  from: item.built || \"Build\"\n} }];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1120,
+          672
+        ],
+        "id": "719519be-5e3d-4f38-8ae9-1e59dcfedbf4",
+        "name": "Critic",
+        "notes": "The critic runs last. It looks for a conflict between the hardness reading and the microscope, and it flags ISO 6508 used for a Vickers reading."
+      },
+      {
+        "parameters": {
+          "jsCode": "const item = $input.first().json || {};\nreturn [{ json: {\n  built: \"SAP plan\",\n  note: \"The quality copilot starts with a rule router over suppliers, lots, HV10, and intent.\",\n  from: item.built || \"Build\"\n} }];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          448,
+          816
+        ],
+        "id": "656aea00-9dae-4950-80e0-869a7e809273",
+        "name": "SAP plan",
+        "notes": "The quality copilot starts with a rule router over suppliers, lots, HV10, and intent."
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose",
+              "version": 2
+            },
+            "conditions": [
+              {
+                "id": "gate",
+                "leftValue": "={{ 1 }}",
+                "rightValue": 1,
+                "operator": {
+                  "type": "number",
+                  "operation": "equals"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          672,
+          816
+        ],
+        "id": "cdacbf53-4f59-4ae1-bd41-b57b2df80b2a",
+        "name": "Release gate",
+        "notes": "The release decision is code: usage decision A, no open Q-notification, and Cpk at least 1.33 over 30 days. The story is supplier V200, an HV10 drift, and a Q1 brittle fracture."
+      },
+      {
+        "parameters": {
+          "url": "https://quality.138.2.179.154.sslip.io",
+          "options": {
+            "timeout": 20000
+          }
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          896,
+          816
+        ],
+        "id": "f451a98e-0a13-4ef3-999b-915d44064d52",
+        "name": "Quality build",
+        "onError": "continueRegularOutput",
+        "notes": "Inspection lots, the trend, the supplier scorecard, and the procedure texts. A grounding critic rejects a number that was not in those facts."
+      },
+      {
+        "parameters": {
+          "jsCode": "const item = $input.first().json || {};\nreturn [{ json: {\n  built: \"Heat routes\",\n  note: \"The same 4Cr13 campaign as heat-treatment routes. V14, vacuum hardening at 230 C, is the series candidate in the warehouse notes. V6 as-quenched is hard and brittle.\",\n  from: item.built || \"Build\"\n} }];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          448,
+          1008
+        ],
+        "id": "fadf07a5-802d-4a8b-b404-5711e1f1094a",
+        "name": "Heat routes",
+        "notes": "The same 4Cr13 campaign as heat-treatment routes. V14, vacuum hardening at 230 C, is the series candidate in the warehouse notes. V6 as-quenched is hard and brittle."
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose",
+              "version": 2
+            },
+            "conditions": [
+              {
+                "id": "gate",
+                "leftValue": "={{ 1 }}",
+                "rightValue": 1,
+                "operator": {
+                  "type": "number",
+                  "operation": "equals"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          672,
+          1008
+        ],
+        "id": "23f5ab6b-63ba-4169-ad46-a474931b9203",
+        "name": "WI-HT gate",
+        "notes": "WI-HT-4CR13 section 5 is a demo gate in code: 30 percent ductility, 600 HV10, under 5 percent low-ductility share. Those limits are for this demo, not an ISO clause."
+      },
+      {
+        "parameters": {
+          "url": "https://cortex.138.2.179.154.sslip.io",
+          "options": {
+            "timeout": 20000
+          }
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          896,
+          1008
+        ],
+        "id": "794c2880-2779-4bc3-b7d6-c82bf0a9f512",
+        "name": "Cortex build",
+        "onError": "continueRegularOutput",
+        "notes": "The Cortex desk explains the gate from the warehouse notes. It does not override the gate. A suspended Snowflake account is a billing state."
+      },
+      {
+        "parameters": {
+          "jsCode": "const item = $input.first().json || {};\nreturn [{ json: {\n  built: \"SAST\",\n  note: \"The security desk uses the same shape on the open SAE J1939 CAN stack: Semgrep, builtin C checkers, CodeQL, AFL++, and a reviewer.\",\n  from: item.built || \"Build\"\n} }];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          448,
+          1200
+        ],
+        "id": "1d88ad44-725c-4fad-8580-c40c0be054f3",
+        "name": "SAST",
+        "notes": "The security desk uses the same shape on the open SAE J1939 CAN stack: Semgrep, builtin C checkers, CodeQL, AFL++, and a reviewer."
+      },
+      {
+        "parameters": {
+          "url": "https://shyam-gupta-chiliveri.github.io/Agentic-AI-Security-Toolchain/",
+          "options": {
+            "timeout": 20000
+          }
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          672,
+          1200
+        ],
+        "id": "4e5fc871-6fb7-4d7e-a796-c60f1e69bfd7",
+        "name": "Security build",
+        "onError": "continueRegularOutput",
+        "notes": "A critic keeps the findings and maps them to CWE. This desk is a separate plant from the steel."
+      },
+      {
+        "parameters": {
+          "mode": "append",
+          "numberInputs": 8
+        },
+        "type": "n8n-nodes-base.merge",
+        "typeVersion": 3.2,
+        "position": [
+          1120,
+          432
+        ],
+        "id": "e824296c-4c1b-42c6-91fa-a37a59dfd748",
+        "name": "Prometheus",
+        "notes": "Prometheus probes three public sites every 15 seconds: the case desk, the microscope, and the standards desk. The numbers are up or down and answer time, not model scores."
+      },
+      {
+        "parameters": {
+          "url": "https://grafana.138.2.179.154.sslip.io/d/mi-platform/materials-intelligence-platform",
+          "options": {
+            "timeout": 20000
+          }
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1344,
+          432
+        ],
+        "id": "5d86bc00-0676-4cc9-bfd5-66e5cfed7f1b",
+        "name": "Plant board",
+        "onError": "continueRegularOutput",
+        "notes": "Grafana is the last node. It is the wall display for those three sites. It does not read a question, and it is not the AI."
+      },
+      {
+        "parameters": {
+          "content": "## How this project was built\nThe fan is the build, not a question.\nAxle tests, microscope, and textbooks become the three live sites.\nPrometheus watches those three.\nThe plant board is the last node.",
+          "height": 200,
+          "width": 460,
+          "color": 4
+        },
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1,
+        "position": [
+          -32,
+          -224
+        ],
+        "id": "ad2ddd5a-0881-450a-a32a-2ab89b3459d2",
+        "name": "Build note"
+      },
+      {
+        "parameters": {
+          "content": "## Question workflow\nThis lower line answers one question.\nIt is not the build.",
+          "height": 140,
+          "width": 420,
+          "color": 6
+        },
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1,
+        "position": [
+          -32,
+          1568
+        ],
+        "id": "2dd75a59-f71c-4fda-bfc6-6124bf2dbd69",
+        "name": "Question note"
+      }
+    ],
+    "connections": {
+      "Question": {
+        "main": [
+          [
+            {
+              "node": "Router",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Router": {
+        "main": [
+          [
+            {
+              "node": "Materials platform",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Materials platform": {
+        "main": [
+          [
+            {
+              "node": "Standards call",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Standards call": {
+        "main": [
+          [
+            {
+              "node": "Standards desk",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Standards desk": {
+        "main": [
+          [
+            {
+              "node": "Case desk",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Case desk": {
+        "main": [
+          [
+            {
+              "node": "Axle desk",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Axle desk": {
+        "main": [
+          [
+            {
+              "node": "Quality call",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Quality call": {
+        "main": [
+          [
+            {
+              "node": "SAP quality",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "SAP quality": {
+        "main": [
+          [
+            {
+              "node": "Cortex call",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Cortex call": {
+        "main": [
+          [
+            {
+              "node": "Snowflake Cortex",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Snowflake Cortex": {
+        "main": [
+          [
+            {
+              "node": "Security toolchain",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Security toolchain": {
+        "main": [
+          [
+            {
+              "node": "Team note",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Team note": {
+        "main": [
+          [
+            {
+              "node": "Reply",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Build": {
+        "main": [
+          [
+            {
+              "node": "Build order",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Build order": {
+        "main": [
+          [
+            {
+              "node": "Axle tests",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "SEM images",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Textbooks",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Knowledge graph",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "SAP plan",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Heat routes",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "SAST",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Axle tests": {
+        "main": [
+          [
+            {
+              "node": "EDA",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "EDA": {
+        "main": [
+          [
+            {
+              "node": "HV10 model",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "SEM images": {
+        "main": [
+          [
+            {
+              "node": "U-Net",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "U-Net": {
+        "main": [
+          [
+            {
+              "node": "Microscope",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Textbooks": {
+        "main": [
+          [
+            {
+              "node": "Passages",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Passages": {
+        "main": [
+          [
+            {
+              "node": "Standards library",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Knowledge graph": {
+        "main": [
+          [
+            {
+              "node": "Case team",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Case team": {
+        "main": [
+          [
+            {
+              "node": "Critic",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Prometheus",
+              "type": "main",
+              "index": 2
+            }
+          ]
+        ]
+      },
+      "SAP plan": {
+        "main": [
+          [
+            {
+              "node": "Release gate",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Release gate": {
+        "main": [
+          [
+            {
+              "node": "Quality build",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Quality build",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Heat routes": {
+        "main": [
+          [
+            {
+              "node": "WI-HT gate",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "WI-HT gate": {
+        "main": [
+          [
+            {
+              "node": "Cortex build",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Cortex build",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "SAST": {
+        "main": [
+          [
+            {
+              "node": "Security build",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Microscope": {
+        "main": [
+          [
+            {
+              "node": "Prometheus",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Standards library": {
+        "main": [
+          [
+            {
+              "node": "Prometheus",
+              "type": "main",
+              "index": 1
+            }
+          ]
+        ]
+      },
+      "Prometheus": {
+        "main": [
+          [
+            {
+              "node": "Plant board",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Critic": {
+        "main": [
+          [
+            {
+              "node": "Prometheus",
+              "type": "main",
+              "index": 3
+            }
+          ]
+        ]
+      },
+      "HV10 model": {
+        "main": [
+          [
+            {
+              "node": "Prometheus",
+              "type": "main",
+              "index": 4
+            }
+          ]
+        ]
+      },
+      "Quality build": {
+        "main": [
+          [
+            {
+              "node": "Prometheus",
+              "type": "main",
+              "index": 5
+            }
+          ]
+        ]
+      },
+      "Cortex build": {
+        "main": [
+          [
+            {
+              "node": "Prometheus",
+              "type": "main",
+              "index": 6
+            }
+          ]
+        ]
+      },
+      "Security build": {
+        "main": [
+          [
+            {
+              "node": "Prometheus",
+              "type": "main",
+              "index": 7
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1",
+      "binaryMode": "separate"
+    },
+    "pinData": {},
+    "meta": {}
+  }
+]
