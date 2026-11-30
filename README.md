@@ -14,7 +14,7 @@ This repository runs that desk on hardened axle steel: HV10, ductile and brittle
 | SEM classifier | [https://sem.138.2.179.154.sslip.io](https://sem.138.2.179.154.sslip.io) |
 | RAG | [https://rag.138.2.179.154.sslip.io](https://rag.138.2.179.154.sslip.io) |
 | Grafana (Kubernetes monitoring) | [https://grafana.138.2.179.154.sslip.io](https://grafana.138.2.179.154.sslip.io) |
-| n8n plant workflow | [https://n8n.138.2.179.154.sslip.io/form/plant-workflow](https://n8n.138.2.179.154.sslip.io/form/plant-workflow) |
+| n8n plant workflow | [https://n8n.138.2.179.154.sslip.io/workflow/R7fSNgQ3B5dU5mWd](https://n8n.138.2.179.154.sslip.io/workflow/R7fSNgQ3B5dU5mWd) |
 
 **Phases 1–4** (EDA, machine learning, SEM U-Net, RAG) are in a separate repository:
 
@@ -83,4 +83,4 @@ The three apps run on **k3s** with Prometheus and Grafana. IaC lives in [`deploy
 
 ## n8n workflow
 
-The plant, as entities and links, is in [`n8n/plant-workflow.json`](n8n/plant-workflow.json). Import that file into n8n. The running form is [the plant workflow](https://n8n.138.2.179.154.sslip.io/form/plant-workflow). See [`n8n/README.md`](n8n/README.md).
+The plant, as entities and links, is in [`n8n/plant-workflow.json`](n8n/plant-workflow.json). Import that file into n8n. The build canvas, starting at Build, is [the plant workflow](https://n8n.138.2.179.154.sslip.io/workflow/R7fSNgQ3B5dU5mWd). See [`n8n/README.md`](n8n/README.md).
