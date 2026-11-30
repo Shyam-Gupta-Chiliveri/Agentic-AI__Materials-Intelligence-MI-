@@ -30,3 +30,7 @@ n8n import:workflow --input=n8n/plant-workflow.json
 ```
 
 `plant-workflow.json` is that same canvas, with instance ids, credentials, and execution history removed.
+
+## Execution log
+
+The right-hand log on the live canvas follows the nodes that are running. Each line is that step: running, then available, with the explanation of the node. The script is [`plant-log.js`](plant-log.js).
