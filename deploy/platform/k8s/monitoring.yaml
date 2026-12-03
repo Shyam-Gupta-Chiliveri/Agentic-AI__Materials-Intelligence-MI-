@@ -20,10 +20,10 @@ data:
           module: [http_2xx]
         static_configs:
           - targets:
-              - https://138.2.179.154.sslip.io
-              - https://sem.138.2.179.154.sslip.io
-              - https://rag.138.2.179.154.sslip.io
-              - https://grafana.138.2.179.154.sslip.io
+              - https://shyam-gupta-chiliveri.github.io/materials-intelligence/case/
+              - https://shyam-gupta-chiliveri.github.io/materials-intelligence/sem/
+              - https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/
+              - https://shyam-gupta-chiliveri.github.io/materials-intelligence/
         relabel_configs:
           - source_labels: [__address__]
             target_label: __param_target

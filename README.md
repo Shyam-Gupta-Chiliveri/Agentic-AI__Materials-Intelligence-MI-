@@ -10,17 +10,17 @@ This repository runs that desk on hardened axle steel: HV10, ductile and brittle
 
 | App | URL |
 |---|---|
-| Agentic AI | [https://138.2.179.154.sslip.io](https://138.2.179.154.sslip.io) |
-| SEM classifier | [https://sem.138.2.179.154.sslip.io](https://sem.138.2.179.154.sslip.io) |
-| RAG | [https://rag.138.2.179.154.sslip.io](https://rag.138.2.179.154.sslip.io) |
-| Grafana (Kubernetes monitoring) | [https://grafana.138.2.179.154.sslip.io](https://grafana.138.2.179.154.sslip.io) |
-| n8n plant workflow | [https://n8n.138.2.179.154.sslip.io/workflow/R7fSNgQ3B5dU5mWd](https://n8n.138.2.179.154.sslip.io/workflow/R7fSNgQ3B5dU5mWd) |
+| Agentic AI | [https://shyam-gupta-chiliveri.github.io/materials-intelligence/case/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/case/) |
+| SEM classifier | [https://shyam-gupta-chiliveri.github.io/materials-intelligence/sem/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/sem/) |
+| RAG | [https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/) |
+| Materials hub | [https://shyam-gupta-chiliveri.github.io/materials-intelligence/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/) |
+| n8n plant workflow | [https://github.com/Shyam-Gupta-Chiliveri/Agentic-AI__Materials-Intelligence-MI-/blob/main/n8n/plant-workflow.json](https://github.com/Shyam-Gupta-Chiliveri/Agentic-AI__Materials-Intelligence-MI-/blob/main/n8n/plant-workflow.json) |
 
 **Phases 1–4** (EDA, machine learning, SEM U-Net, RAG) are in a separate repository:
 
 [AI-based material analysis system with multimodal learning](https://github.com/Shyam-Gupta-Chiliveri/AI-based-material-analysis-system-with-multimodal-learning)
 
-Hosted on Oracle Cloud Always Free (Frankfurt).
+The public desks are GitHub Pages sites.
 
 ## How a case is closed
 
@@ -83,4 +83,4 @@ The three apps run on **k3s** with Prometheus and Grafana. IaC lives in [`deploy
 
 ## n8n workflow
 
-The plant, as entities and links, is in [`n8n/plant-workflow.json`](n8n/plant-workflow.json). Import that file into n8n. The build canvas, starting at Build, is [the plant workflow](https://n8n.138.2.179.154.sslip.io/workflow/R7fSNgQ3B5dU5mWd). The execution log on that canvas lists each step as the node runs. See [`n8n/README.md`](n8n/README.md).
+The plant, as entities and links, is in [`n8n/plant-workflow.json`](n8n/plant-workflow.json). Import that file into n8n. The build canvas, starting at Build, is [the plant workflow](https://github.com/Shyam-Gupta-Chiliveri/Agentic-AI__Materials-Intelligence-MI-/blob/main/n8n/plant-workflow.json). The execution log on that canvas lists each step as the node runs. See [`n8n/README.md`](n8n/README.md).

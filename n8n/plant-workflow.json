@@ -48,7 +48,7 @@
       },
       {
         "parameters": {
-          "jsCode": "\nconst plan = $(\"Router\").first().json;\nreturn [{ json: { ...plan, desk: \"platform\", ran: true, title: \"Materials platform\", text: \"The Grafana board watches the case desk, the microscope, and the standards desk. It does not answer the question. The flow now moves to the standards desk.\", extra: \"https://grafana.138.2.179.154.sslip.io/d/mi-platform/materials-intelligence-platform\" } }];\n"
+          "jsCode": "\nconst plan = $(\"Router\").first().json;\nreturn [{ json: { ...plan, desk: \"platform\", ran: true, title: \"Materials platform\", text: \"The Grafana board watches the case desk, the microscope, and the standards desk. It does not answer the question. The flow now moves to the standards desk.\", extra: \"https://shyam-gupta-chiliveri.github.io/materials-intelligence/\" } }];\n"
         },
         "id": "2b1f735e-6e38-426f-beab-a7e594007b17",
         "name": "Materials platform",
@@ -62,7 +62,7 @@
       {
         "parameters": {
           "method": "POST",
-          "url": "https://rag.138.2.179.154.sslip.io/ask",
+          "url": "https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/",
           "sendBody": true,
           "specifyBody": "json",
           "jsonBody": "={{ JSON.stringify({ question: $('Router').first().json.question }) }}",
@@ -95,7 +95,7 @@
       },
       {
         "parameters": {
-          "jsCode": "\nconst plan = $(\"Router\").first().json;\nif (!plan.casedesk) return [{ json: { ...plan, desk: \"casedesk\", ran: false, title: \"Case desk\", text: \"Closed. The flow passes this node and moves on.\" } }];\nreturn [{ json: { ...plan, desk: \"casedesk\", ran: true, title: \"Case desk\", text: \"Motor shaft loads the 4Cr13 axle. HV10 is the Vickers test under ISO 6507. Higher hardness leans brittle, so a harder axle is less ductile. The microscope and the motor session stay on the live case desk.\", extra: \"https://138.2.179.154.sslip.io\" } }];\n"
+          "jsCode": "\nconst plan = $(\"Router\").first().json;\nif (!plan.casedesk) return [{ json: { ...plan, desk: \"casedesk\", ran: false, title: \"Case desk\", text: \"Closed. The flow passes this node and moves on.\" } }];\nreturn [{ json: { ...plan, desk: \"casedesk\", ran: true, title: \"Case desk\", text: \"Motor shaft loads the 4Cr13 axle. HV10 is the Vickers test under ISO 6507. Higher hardness leans brittle, so a harder axle is less ductile. The microscope and the motor session stay on the live case desk.\", extra: \"https://shyam-gupta-chiliveri.github.io/materials-intelligence/case/\" } }];\n"
         },
         "id": "5ee40ca6-32aa-42d5-a309-07cbae9498bc",
         "name": "Case desk",
@@ -108,7 +108,7 @@
       },
       {
         "parameters": {
-          "jsCode": "\nconst plan = $(\"Router\").first().json;\nif (!plan.axle) return [{ json: { ...plan, desk: \"axle\", ran: false, title: \"Axle desk\", text: \"Closed. The flow passes this node and moves on.\" } }];\nif (plan.hv === null) return [{ json: { ...plan, desk: \"axle\", ran: true, title: \"Axle desk\", text: \"No HV10 was given, so the hardness reading stayed idle.\" } }];\nconst mean = 639.2640973010601, scale = 30.649748669752107, coef = -5.278270897833233, intercept = 27.44733719995966;\nlet ductile = intercept + coef * ((Number(plan.hv) - mean) / scale);\nductile = Math.max(0, Math.min(100, ductile));\nconst brittle = 100 - ductile;\nconst label = brittle >= ductile ? \"Brittle-dominant\" : \"Ductile-dominant\";\nconst d = Math.round(ductile * 10) / 10, b = Math.round(brittle * 10) / 10;\nreturn [{ json: { ...plan, desk: \"axle\", ran: true, title: \"Axle desk\", text: label + \" at HV10 \" + plan.hv + \". Ductile \" + d + \"%. Brittle \" + b + \"%. Brittleness is 100 minus ductility.\", extra: \"https://axle.138.2.179.154.sslip.io\" } }];\n"
+          "jsCode": "\nconst plan = $(\"Router\").first().json;\nif (!plan.axle) return [{ json: { ...plan, desk: \"axle\", ran: false, title: \"Axle desk\", text: \"Closed. The flow passes this node and moves on.\" } }];\nif (plan.hv === null) return [{ json: { ...plan, desk: \"axle\", ran: true, title: \"Axle desk\", text: \"No HV10 was given, so the hardness reading stayed idle.\" } }];\nconst mean = 639.2640973010601, scale = 30.649748669752107, coef = -5.278270897833233, intercept = 27.44733719995966;\nlet ductile = intercept + coef * ((Number(plan.hv) - mean) / scale);\nductile = Math.max(0, Math.min(100, ductile));\nconst brittle = 100 - ductile;\nconst label = brittle >= ductile ? \"Brittle-dominant\" : \"Ductile-dominant\";\nconst d = Math.round(ductile * 10) / 10, b = Math.round(brittle * 10) / 10;\nreturn [{ json: { ...plan, desk: \"axle\", ran: true, title: \"Axle desk\", text: label + \" at HV10 \" + plan.hv + \". Ductile \" + d + \"%. Brittle \" + b + \"%. Brittleness is 100 minus ductility.\", extra: \"https://shyam-gupta-chiliveri.github.io/axle-fracture-ml/\" } }];\n"
         },
         "id": "b35f020b-9f4b-49af-acad-f4e12a6d0bac",
         "name": "Axle desk",
@@ -122,7 +122,7 @@
       {
         "parameters": {
           "method": "POST",
-          "url": "https://quality.138.2.179.154.sslip.io/odata/v4/quality/ask",
+          "url": "https://shyam-gupta-chiliveri.github.io/SAP-BTP-Quality-Copilot/",
           "sendBody": true,
           "specifyBody": "json",
           "jsonBody": "={{ JSON.stringify({ question: $('Router').first().json.question }) }}",
@@ -156,7 +156,7 @@
       {
         "parameters": {
           "method": "POST",
-          "url": "https://cortex.138.2.179.154.sslip.io/ask",
+          "url": "https://shyam-gupta-chiliveri.github.io/Snowflake-Cortex-Materials-Copilot/",
           "sendBody": true,
           "specifyBody": "json",
           "jsonBody": "={{ JSON.stringify({ question: $('Router').first().json.question }) }}",
@@ -361,7 +361,7 @@
       },
       {
         "parameters": {
-          "url": "https://sem.138.2.179.154.sslip.io",
+          "url": "https://shyam-gupta-chiliveri.github.io/materials-intelligence/sem/",
           "options": {
             "timeout": 20000
           }
@@ -441,7 +441,7 @@
       },
       {
         "parameters": {
-          "url": "https://rag.138.2.179.154.sslip.io",
+          "url": "https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/",
           "options": {
             "timeout": 20000
           }
@@ -473,7 +473,7 @@
       },
       {
         "parameters": {
-          "url": "https://138.2.179.154.sslip.io",
+          "url": "https://shyam-gupta-chiliveri.github.io/materials-intelligence/case/",
           "options": {
             "timeout": 20000
           }
@@ -553,7 +553,7 @@
       },
       {
         "parameters": {
-          "url": "https://quality.138.2.179.154.sslip.io",
+          "url": "https://shyam-gupta-chiliveri.github.io/SAP-BTP-Quality-Copilot/",
           "options": {
             "timeout": 20000
           }
@@ -619,7 +619,7 @@
       },
       {
         "parameters": {
-          "url": "https://cortex.138.2.179.154.sslip.io",
+          "url": "https://shyam-gupta-chiliveri.github.io/Snowflake-Cortex-Materials-Copilot/",
           "options": {
             "timeout": 20000
           }
@@ -684,7 +684,7 @@
       },
       {
         "parameters": {
-          "url": "https://grafana.138.2.179.154.sslip.io/d/mi-platform/materials-intelligence-platform",
+          "url": "https://shyam-gupta-chiliveri.github.io/materials-intelligence/",
           "options": {
             "timeout": 20000
           }

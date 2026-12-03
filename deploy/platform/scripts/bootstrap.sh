@@ -28,26 +28,9 @@ sudo kubectl -n materials rollout status deploy/sem --timeout=180s
 sudo kubectl -n materials rollout status deploy/rag --timeout=180s
 sudo kubectl -n monitoring rollout status deploy/grafana --timeout=180s
 
-echo "Switching Caddy from Docker ports to Kubernetes NodePorts..."
-sudo tee /etc/caddy/Caddyfile >/dev/null << 'EOF'
-138.2.179.154.sslip.io {
-    reverse_proxy localhost:30080
-}
-sem.138.2.179.154.sslip.io {
-    reverse_proxy localhost:30082
-}
-rag.138.2.179.154.sslip.io {
-    reverse_proxy localhost:30083
-}
-grafana.138.2.179.154.sslip.io {
-    reverse_proxy localhost:30300
-}
-EOF
-sudo systemctl reload caddy
-
-echo "Stopping Docker copies so only Kubernetes serves the apps..."
-sudo docker stop materials-app sem-app rag-app || true
-
-echo "Grafana admin password (store privately): $GRAFANA_PW"
-echo "Viewer URL (no login): https://grafana.138.2.179.154.sslip.io"
+echo "Public desks:"
+echo "  https://shyam-gupta-chiliveri.github.io/materials-intelligence/case/"
+echo "  https://shyam-gupta-chiliveri.github.io/materials-intelligence/sem/"
+echo "  https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/"
+echo "  https://shyam-gupta-chiliveri.github.io/materials-intelligence/"
 sudo kubectl get pods -A

@@ -115,7 +115,7 @@ spec:
             - name: GF_USERS_DEFAULT_THEME
               value: "light"
             - name: GF_SERVER_ROOT_URL
-              value: https://grafana.138.2.179.154.sslip.io
+              value: https://shyam-gupta-chiliveri.github.io/materials-intelligence/
             - name: GF_SECURITY_ADMIN_USER
               value: admin
             - name: GF_SECURITY_ADMIN_PASSWORD
