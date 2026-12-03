@@ -7,5 +7,5 @@ output "instance_id" {
 }
 
 output "grafana_url" {
-  value = "https://shyam-gupta-chiliveri.github.io/materials-intelligence/"
+  value = "https://grafana.${oci_core_instance.platform.public_ip}.sslip.io"
 }

@@ -2,7 +2,7 @@
 
 Open the build canvas. It starts at Build, not at a question.
 
-https://github.com/Shyam-Gupta-Chiliveri/Agentic-AI__Materials-Intelligence-MI-/blob/main/n8n/plant-workflow.json
+https://n8n.138.2.179.154.sslip.io/workflow/R7fSNgQ3B5dU5mWd
 
 Each node is one part of the materials intelligence plant. Each connection is the link to the next part.
 

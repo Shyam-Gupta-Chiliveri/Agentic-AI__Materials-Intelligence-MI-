@@ -7,14 +7,17 @@ This is **not a new chatbot**. It is the production platform around the three St
 | Agentic AI | https://shyam-gupta-chiliveri.github.io/materials-intelligence/case/ |
 | SEM classifier | https://shyam-gupta-chiliveri.github.io/materials-intelligence/sem/ |
 | RAG | https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/ |
-| **Materials hub** | https://shyam-gupta-chiliveri.github.io/materials-intelligence/ |
+| **Grafana (this project)** | https://grafana.138.2.179.154.sslip.io |
 
-The three desks are GitHub Pages sites. The Terraform and Kubernetes files in this folder are the old plant. They are not the public demos.
+**Terraform** describes the Oracle Cloud VM and firewall. **k3s** (Kubernetes) runs the apps. **Prometheus** scrapes health. **Grafana** is the dashboard you open in a browser.
+
+Single-node Kubernetes on Oracle Always Free (Ampere ARM, Frankfurt). Cost: **$0**.
 
 ## Resume bullets
 
-- Published the case desk, the microscope and the standards desk on GitHub Pages.
-- The repository keeps the Kubernetes and Prometheus files from the earlier plant.
+- Provisioned an Oracle Cloud Always Free ARM VM with Terraform-ready IaC (VCN, security lists, VM.Standard.A1.Flex).
+- Deployed a three-service agentic materials platform on k3s (Kubernetes): Agentic AI, SEM U-Net classifier, ISO/DIN RAG.
+- Added Prometheus + Grafana with blackbox probes of the public HTTPS demos and node CPU/memory dashboards.
 
 ## Layout
 
@@ -25,9 +28,14 @@ deploy/platform/
   scripts/       k3s install + image import + kubectl apply
 ```
 
-## Public desks
+## Live cluster (already applied on the demo VM)
 
-Open the case desk, the microscope and the standards desk from the table above. The old VM is not the demo.
+```bash
+ssh ubuntu@138.2.179.154
+sudo kubectl get pods -A
+```
+
+Open Grafana as **Viewer** (no login required for the default dashboard).
 
 ## Recreate from zero
 

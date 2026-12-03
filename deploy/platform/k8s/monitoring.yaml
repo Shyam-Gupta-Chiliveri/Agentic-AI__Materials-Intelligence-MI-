@@ -23,7 +23,7 @@ data:
               - https://shyam-gupta-chiliveri.github.io/materials-intelligence/case/
               - https://shyam-gupta-chiliveri.github.io/materials-intelligence/sem/
               - https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/
-              - https://shyam-gupta-chiliveri.github.io/materials-intelligence/
+              - https://grafana.138.2.179.154.sslip.io
         relabel_configs:
           - source_labels: [__address__]
             target_label: __param_target

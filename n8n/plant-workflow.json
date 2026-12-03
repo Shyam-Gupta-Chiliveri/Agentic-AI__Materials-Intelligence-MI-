@@ -48,7 +48,7 @@
       },
       {
         "parameters": {
-          "jsCode": "\nconst plan = $(\"Router\").first().json;\nreturn [{ json: { ...plan, desk: \"platform\", ran: true, title: \"Materials platform\", text: \"The Grafana board watches the case desk, the microscope, and the standards desk. It does not answer the question. The flow now moves to the standards desk.\", extra: \"https://shyam-gupta-chiliveri.github.io/materials-intelligence/\" } }];\n"
+          "jsCode": "\nconst plan = $(\"Router\").first().json;\nreturn [{ json: { ...plan, desk: \"platform\", ran: true, title: \"Materials platform\", text: \"The Grafana board watches the case desk, the microscope, and the standards desk. It does not answer the question. The flow now moves to the standards desk.\", extra: \"https://grafana.138.2.179.154.sslip.io/d/mi-platform/materials-intelligence-platform\" } }];\n"
         },
         "id": "2b1f735e-6e38-426f-beab-a7e594007b17",
         "name": "Materials platform",
@@ -684,7 +684,7 @@
       },
       {
         "parameters": {
-          "url": "https://shyam-gupta-chiliveri.github.io/materials-intelligence/",
+          "url": "https://grafana.138.2.179.154.sslip.io/d/mi-platform/materials-intelligence-platform",
           "options": {
             "timeout": 20000
           }
