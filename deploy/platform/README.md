@@ -7,7 +7,8 @@ This is **not a new chatbot**. It is the production platform around the three St
 | Agentic AI | https://shyam-gupta-chiliveri.github.io/materials-intelligence/case/ |
 | SEM classifier | https://shyam-gupta-chiliveri.github.io/materials-intelligence/sem/ |
 | RAG | https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/ |
-| **Grafana (this project)** | https://grafana.138.2.179.154.sslip.io |
+| **Grafana board** | https://shyam-gupta-chiliveri.github.io/materials-intelligence/grafana/ |
+| **Kubernetes monitoring** | https://shyam-gupta-chiliveri.github.io/materials-intelligence/k8s/ |
 
 **Terraform** describes the Oracle Cloud VM and firewall. **k3s** (Kubernetes) runs the apps. **Prometheus** scrapes health. **Grafana** is the dashboard you open in a browser.
 
