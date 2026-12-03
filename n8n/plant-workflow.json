@@ -95,7 +95,7 @@
       },
       {
         "parameters": {
-          "jsCode": "\nconst plan = $(\"Router\").first().json;\nif (!plan.casedesk) return [{ json: { ...plan, desk: \"casedesk\", ran: false, title: \"Case desk\", text: \"Closed. The flow passes this node and moves on.\" } }];\nreturn [{ json: { ...plan, desk: \"casedesk\", ran: true, title: \"Case desk\", text: \"Motor shaft loads the 4Cr13 axle. HV10 is the Vickers test under ISO 6507. Higher hardness leans brittle, so a harder axle is less ductile. The microscope and the motor session stay on the live case desk.\", extra: \"https://huggingface.co/spaces/Shyam-sunder-Chiliveri/materials-intelligence\" } }];\n"
+          "jsCode": "\nconst plan = $(\"Router\").first().json;\nif (!plan.casedesk) return [{ json: { ...plan, desk: \"casedesk\", ran: false, title: \"Case desk\", text: \"Closed. The flow passes this node and moves on.\" } }];\nreturn [{ json: { ...plan, desk: \"casedesk\", ran: true, title: \"Case desk\", text: \"Motor shaft loads the 4Cr13 axle. HV10 is the Vickers test under ISO 6507. Higher hardness leans brittle, so a harder axle is less ductile. The microscope and the motor session stay on the live case desk.\", extra: \"https://shyam-sunder-chiliveri-materials-intelligence.hf.space\" } }];\n"
         },
         "id": "5ee40ca6-32aa-42d5-a309-07cbae9498bc",
         "name": "Case desk",
