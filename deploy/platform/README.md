@@ -4,8 +4,8 @@ This is **not a new chatbot**. It is the production platform around the three St
 
 | App | Public URL |
 |---|---|
-| Agentic AI | https://shyam-gupta-chiliveri.github.io/materials-intelligence/case/ |
-| SEM classifier | https://shyam-gupta-chiliveri.github.io/materials-intelligence/sem/ |
+| Agentic AI | https://huggingface.co/spaces/Shyam-sunder-Chiliveri/materials-intelligence |
+| SEM classifier | https://huggingface.co/spaces/Shyam-sunder-Chiliveri/sem-classifier |
 | RAG | https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/ |
 | **Grafana board** | https://shyam-gupta-chiliveri.github.io/materials-intelligence/grafana/ |
 | **Kubernetes monitoring** | https://shyam-gupta-chiliveri.github.io/materials-intelligence/k8s/ |

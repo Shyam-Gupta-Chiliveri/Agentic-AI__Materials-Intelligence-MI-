@@ -10,8 +10,8 @@ This repository runs that desk on hardened axle steel: HV10, ductile and brittle
 
 | App | URL |
 |---|---|
-| Agentic AI | [https://shyam-gupta-chiliveri.github.io/materials-intelligence/case/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/case/) |
-| SEM classifier | [https://shyam-gupta-chiliveri.github.io/materials-intelligence/sem/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/sem/) |
+| Agentic AI | [https://huggingface.co/spaces/Shyam-sunder-Chiliveri/materials-intelligence](https://huggingface.co/spaces/Shyam-sunder-Chiliveri/materials-intelligence) |
+| SEM classifier | [https://huggingface.co/spaces/Shyam-sunder-Chiliveri/sem-classifier](https://huggingface.co/spaces/Shyam-sunder-Chiliveri/sem-classifier) |
 | RAG | [https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/) |
 | Grafana board | [https://shyam-gupta-chiliveri.github.io/materials-intelligence/grafana/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/grafana/) |
 | Kubernetes monitoring | [https://shyam-gupta-chiliveri.github.io/materials-intelligence/k8s/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/k8s/) |
