@@ -1,0 +1,7 @@
+streamlit==1.68.0
+numpy>=1.26
+onnxruntime>=1.18
+opencv-python-headless>=4.9
+tifffile>=2024.1.30
+imagecodecs>=2024.1
+pillow>=10.0

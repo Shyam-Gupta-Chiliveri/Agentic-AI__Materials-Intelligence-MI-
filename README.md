@@ -21,7 +21,7 @@ This repository runs that desk on hardened axle steel: HV10, ductile and brittle
 
 [AI-based material analysis system with multimodal learning](https://github.com/Shyam-Gupta-Chiliveri/AI-based-material-analysis-system-with-multimodal-learning)
 
-Hosted on Oracle Cloud Always Free (Frankfurt).
+The Agentic AI desk and the SEM classifier are hosted on Hugging Face Spaces. The rest of the platform stays on Oracle Cloud Always Free (Frankfurt).
 
 ## How a case is closed
 

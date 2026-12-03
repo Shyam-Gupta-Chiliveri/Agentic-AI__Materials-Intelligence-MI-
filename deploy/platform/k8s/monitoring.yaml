@@ -20,8 +20,8 @@ data:
           module: [http_2xx]
         static_configs:
           - targets:
-              - https://shyam-gupta-chiliveri.github.io/materials-intelligence/case/
-              - https://shyam-gupta-chiliveri.github.io/materials-intelligence/sem/
+              - https://shyam-sunder-chiliveri-materials-intelligence.hf.space/
+              - https://shyam-sunder-chiliveri-sem-classifier.hf.space/
               - https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/
               - https://grafana.138.2.179.154.sslip.io
         relabel_configs:
