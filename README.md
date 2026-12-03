@@ -15,7 +15,7 @@ This repository runs that desk on hardened axle steel: HV10, ductile and brittle
 | RAG | [https://shyam-sunder-chiliveri-materials-standards.static.hf.space](https://shyam-sunder-chiliveri-materials-standards.static.hf.space) |
 | Grafana board | [https://braveplateau1456.grafana.net/public-dashboards/8c4f4dcd20e6413d853695ce83fe5345](https://braveplateau1456.grafana.net/public-dashboards/8c4f4dcd20e6413d853695ce83fe5345) |
 | Kubernetes monitoring | [https://braveplateau1456.grafana.net/public-dashboards/6179a4a3f5904d0290cab034f057fb56](https://braveplateau1456.grafana.net/public-dashboards/6179a4a3f5904d0290cab034f057fb56) |
-| n8n plant workflow | [https://shyam-gupta-chiliveri.github.io/materials-intelligence/plant/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/plant/) |
+| n8n plant workflow | [https://n8n-production-9be6e9f7.up.railway.app/workflow/MrNM1LaRA2jejZy7](https://n8n-production-9be6e9f7.up.railway.app/workflow/MrNM1LaRA2jejZy7) |
 
 **Phases 1–4** (EDA, machine learning, SEM U-Net, RAG) are in a separate repository:
 
@@ -84,4 +84,4 @@ The three apps run on **k3s** with Prometheus and Grafana. IaC lives in [`deploy
 
 ## n8n workflow
 
-The plant, as entities and links, is in [`n8n/plant-workflow.json`](n8n/plant-workflow.json). Import that file into n8n. The build canvas, starting at Build, is [the plant workflow](https://shyam-gupta-chiliveri.github.io/materials-intelligence/plant/). The execution log on that canvas lists each step as the node runs. See [`n8n/README.md`](n8n/README.md).
+The plant, as entities and links, is in [`n8n/plant-workflow.json`](n8n/plant-workflow.json). Import that file into n8n. The build canvas, starting at Build, is [the plant workflow](https://n8n-production-9be6e9f7.up.railway.app/workflow/MrNM1LaRA2jejZy7). The execution log on that canvas lists each step as the node runs. See [`n8n/README.md`](n8n/README.md).

@@ -2,7 +2,7 @@
 
 Open the build canvas. It starts at Build, not at a question.
 
-https://shyam-gupta-chiliveri.github.io/materials-intelligence/plant/
+https://n8n-production-9be6e9f7.up.railway.app/workflow/MrNM1LaRA2jejZy7
 
 Each node is one part of the materials intelligence plant. Each connection is the link to the next part.
 
