@@ -62,7 +62,7 @@
       {
         "parameters": {
           "method": "POST",
-          "url": "https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/",
+          "url": "https://shyam-sunder-chiliveri-materials-intelligence.hf.space/rag/ask",
           "sendBody": true,
           "specifyBody": "json",
           "jsonBody": "={{ JSON.stringify({ question: $('Router').first().json.question }) }}",
@@ -441,7 +441,7 @@
       },
       {
         "parameters": {
-          "url": "https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/",
+          "url": "https://shyam-sunder-chiliveri-materials-standards.static.hf.space",
           "options": {
             "timeout": 20000
           }

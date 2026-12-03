@@ -12,7 +12,7 @@ This repository runs that desk on hardened axle steel: HV10, ductile and brittle
 |---|---|
 | Agentic AI | [https://shyam-sunder-chiliveri-materials-intelligence.hf.space](https://shyam-sunder-chiliveri-materials-intelligence.hf.space) |
 | SEM classifier | [https://shyam-sunder-chiliveri-sem-classifier.hf.space](https://shyam-sunder-chiliveri-sem-classifier.hf.space) |
-| RAG | [https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/) |
+| RAG | [https://shyam-sunder-chiliveri-materials-standards.static.hf.space](https://shyam-sunder-chiliveri-materials-standards.static.hf.space) |
 | Grafana board | [https://braveplateau1456.grafana.net/public-dashboards/8c4f4dcd20e6413d853695ce83fe5345](https://braveplateau1456.grafana.net/public-dashboards/8c4f4dcd20e6413d853695ce83fe5345) |
 | Kubernetes monitoring | [https://braveplateau1456.grafana.net/public-dashboards/6179a4a3f5904d0290cab034f057fb56](https://braveplateau1456.grafana.net/public-dashboards/6179a4a3f5904d0290cab034f057fb56) |
 | n8n plant workflow | [https://shyam-gupta-chiliveri.github.io/materials-intelligence/plant/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/plant/) |
@@ -21,7 +21,7 @@ This repository runs that desk on hardened axle steel: HV10, ductile and brittle
 
 [AI-based material analysis system with multimodal learning](https://github.com/Shyam-Gupta-Chiliveri/AI-based-material-analysis-system-with-multimodal-learning)
 
-The Agentic AI desk and the SEM classifier are hosted on Hugging Face Spaces. The rest of the platform stays on Oracle Cloud Always Free (Frankfurt).
+The Agentic AI desk, the SEM classifier and the standards desk (RAG) are hosted on Hugging Face Spaces. The standards desk page is a static Space; its questions are answered by the standards server on the Agentic AI Space (`/rag/ask`). The rest of the platform stays on Oracle Cloud Always Free (Frankfurt).
 
 ## How a case is closed
 

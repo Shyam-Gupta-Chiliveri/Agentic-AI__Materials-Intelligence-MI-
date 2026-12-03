@@ -6,7 +6,7 @@ This is **not a new chatbot**. It is the production platform around the three St
 |---|---|
 | Agentic AI | https://shyam-sunder-chiliveri-materials-intelligence.hf.space |
 | SEM classifier | https://shyam-sunder-chiliveri-sem-classifier.hf.space |
-| RAG | https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/ |
+| RAG | https://shyam-sunder-chiliveri-materials-standards.static.hf.space |
 | **Grafana board** | https://braveplateau1456.grafana.net/public-dashboards/8c4f4dcd20e6413d853695ce83fe5345 |
 | **Kubernetes monitoring** | https://braveplateau1456.grafana.net/public-dashboards/6179a4a3f5904d0290cab034f057fb56 |
 
