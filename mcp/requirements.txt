@@ -1,0 +1,7 @@
+# Official MCP Python SDK. Version 2 names the high-level server MCPServer
+# (FastMCP in version 1). The server imports whichever of those is installed.
+mcp>=2,<3
+
+# Optional, only for classify_sem when SEM_ONNX_PATH points at a local ONNX file.
+# The weights are not installed by this file and are not stored in git.
+#   pip install onnxruntime numpy opencv-python-headless pillow
