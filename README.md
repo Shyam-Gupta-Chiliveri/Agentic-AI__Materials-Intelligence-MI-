@@ -16,7 +16,7 @@ This repository runs that desk on hardened axle steel: HV10, ductile and brittle
 | Grafana board | [https://braveplateau1456.grafana.net/public-dashboards/8c4f4dcd20e6413d853695ce83fe5345](https://braveplateau1456.grafana.net/public-dashboards/8c4f4dcd20e6413d853695ce83fe5345) |
 | Kubernetes monitoring | [https://braveplateau1456.grafana.net/public-dashboards/6179a4a3f5904d0290cab034f057fb56](https://braveplateau1456.grafana.net/public-dashboards/6179a4a3f5904d0290cab034f057fb56) |
 | n8n plant workflow | [https://n8n-production-9be6e9f7.up.railway.app/workflow/MrNM1LaRA2jejZy7](https://n8n-production-9be6e9f7.up.railway.app/workflow/MrNM1LaRA2jejZy7) |
-| MCP server | [`mcp/README.md`](mcp/README.md) — exposes the running materials services as tools |
+| MCP server | [https://github.com/Shyam-Gupta-Chiliveri/Materials-Intelligence-MCP](https://github.com/Shyam-Gupta-Chiliveri/Materials-Intelligence-MCP) |
 
 **Phases 1–4** (EDA, machine learning, SEM U-Net, RAG) are in a separate repository:
 
