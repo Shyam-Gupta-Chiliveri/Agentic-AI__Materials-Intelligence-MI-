@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 load_dotenv(ROOT / ".env")
 
-from agent.orchestrator import run_agent
+from agent.graph import desk_graph
 from agent.tools import MOTOR_SUMMARY
 import pandas as pd
 
@@ -682,11 +682,13 @@ if st.session_state.messages:
 if prompt:
     with st.chat_message("assistant", avatar="⚗️"):
         with st.status(":shimmer[Searching textbooks…]", type="compact") as status:
-            result = run_agent(
-                question=prompt,
-                groq_api_key=groq_key,
-                image_path=st.session_state.sem_path,
-                motor_profile_id=profile_id,
+            result = desk_graph.invoke(
+                {
+                    "question": prompt,
+                    "groq_api_key": groq_key or "",
+                    "image_path": st.session_state.sem_path,
+                    "motor_profile_id": profile_id,
+                }
             )
             n = len(result["tool_trace"])
             status.update(

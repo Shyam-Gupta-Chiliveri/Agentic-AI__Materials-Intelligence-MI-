@@ -41,6 +41,10 @@ The Agentic AI desk, the SEM classifier and the standards desk (RAG) are hosted 
 | Twin | Whether this plant motor session is inside its normal window |
 | Critic | A clear flag when the axle model and the SEM do not agree |
 
+## Orchestration
+
+LangGraph on LangChain. The specialists are the same.
+
 ## Run locally
 
 ```bash

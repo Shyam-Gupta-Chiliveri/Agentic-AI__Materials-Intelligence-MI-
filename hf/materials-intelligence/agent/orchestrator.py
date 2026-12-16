@@ -7,7 +7,6 @@ import os
 import re
 from groq import Groq
 
-from agent.multi_agent import SPECIALISTS, run_specialists
 from agent.tools import TOOL_SPECS, detect_conflict, run_tool
 
 SYSTEM = """You are the synthesizer for a multi-agent materials reliability desk.
@@ -46,17 +45,18 @@ Rules:
 7. End with a short paragraph that starts with "Recommendation:" and gives the next engineering step from the specialist results."""
 
 
-def run_agent(
+def compose_answer(
     question: str,
     groq_api_key: str,
+    bundle: dict,
     image_path: str | None = None,
-    motor_profile_id: int | None = None,
     max_rounds: int = 4,
-) -> dict:
-    """Run supervisor specialists, then the synthesizer. Returns answer + tool_trace + conflict."""
-    bundle = run_specialists(
-        question, image_path=image_path, motor_profile_id=motor_profile_id
-    )
+) -> tuple[str, list, dict | None]:
+    """Write the desk answer from specialist reports.
+
+    Groq writes the paragraph when a key is present. Otherwise the existing
+    deterministic composer is used. Specialists have already run.
+    """
     trace = list(bundle["tool_trace"])
     conflict = bundle["conflict"]
 
@@ -73,28 +73,12 @@ def run_agent(
         context_bits.append("Critic: " + conflict["message"])
 
     if not (groq_api_key or "").strip():
-        answer = _strip_markup(_fallback_answer(question, trace, conflict))
-        return {
-            "answer": answer,
-            "tool_trace": trace,
-            "conflict": conflict,
-            "planned_agents": bundle["planned_agents"],
-            "specialists": SPECIALISTS,
-            "asked_for_data": False,
-        }
+        return _strip_markup(_fallback_answer(question, trace, conflict)), trace, conflict
 
     try:
         client = Groq(api_key=groq_api_key)
     except Exception:
-        answer = _strip_markup(_fallback_answer(question, trace, conflict))
-        return {
-            "answer": answer,
-            "tool_trace": trace,
-            "conflict": conflict,
-            "planned_agents": bundle["planned_agents"],
-            "specialists": SPECIALISTS,
-            "asked_for_data": False,
-        }
+        return _strip_markup(_fallback_answer(question, trace, conflict)), trace, conflict
 
     messages = [
         {"role": "system", "content": SYSTEM},
@@ -203,15 +187,26 @@ def run_agent(
     if not answer:
         answer = _fallback_answer(question, trace, conflict)
     answer = _strip_markup(answer)
+    return answer, trace, conflict
 
-    return {
-        "answer": answer,
-        "tool_trace": trace,
-        "conflict": conflict,
-        "planned_agents": bundle["planned_agents"],
-        "specialists": SPECIALISTS,
-        "asked_for_data": False,
-    }
+
+def run_agent(
+    question: str,
+    groq_api_key: str,
+    image_path: str | None = None,
+    motor_profile_id: int | None = None,
+    max_rounds: int = 4,
+) -> dict:
+    """Run the LangGraph desk and return answer, tool trace, and critic."""
+    from agent.graph import invoke_desk
+
+    return invoke_desk(
+        question,
+        groq_api_key,
+        image_path=image_path,
+        motor_profile_id=motor_profile_id,
+        max_rounds=max_rounds,
+    )
 
 
 def _llm_tool_result(result) -> dict:
